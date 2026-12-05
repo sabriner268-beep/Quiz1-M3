@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- منع ترجمة المتصفحات التلقائية للحفاظ على النص الإنجليزي كما هو -->
+  <meta name="google" content="notranslate" />
+  <meta name="googlebot" content="notranslate" />
+
+  <title>Computational Thinking & Python Quiz - By Ms. Sabreen 💻🐍✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .shake-anim { animation: shake 0.4s ease-in-out; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .teacher-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.04;
+      transform: rotate(-25deg);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-amber-100 via-rose-50 to-sky-100 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-slate-800 relative select-none notranslate" translate="no">
+
+  <div class="w-full max-w-2xl bg-white/95 rounded-3xl border-4 border-white shadow-2xl p-6 sm:p-8 relative overflow-hidden notranslate" translate="no">
+    <div class="teacher-watermark">مس صابرين • Ms. Sabreen</div>
+    <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-amber-400 via-pink-400 to-sky-400 z-10"></div>
+
+    <!-- شاشة إغلاق الكويز التلقائية (عند وضع CLOSED في الخلية G1 بالشيت) -->
+    <div id="closed-screen" class="hidden space-y-6 text-center py-6 relative z-10">
+      <div class="w-40 h-40 mx-auto rounded-full border-4 border-rose-300 shadow-xl overflow-hidden bg-rose-50">
+        <img src="https://i.postimg.cc/DzH5SBDF/swrty-krtwn.png" class="w-full h-full object-cover object-top" alt="مس صابرين">
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-rose-600">الاختبار مغلق حالياً 🔒</h2>
+        <p class="text-slate-600 font-bold text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          عفواً يا بطل، انتهى موعد الاختبار وتم إغلاق استقبال الإجابات بواسطة <span class="text-indigo-600 font-extrabold">مس صابرين</span>.
+        </p>
+      </div>
+      <div class="inline-block bg-rose-50 border border-rose-200 text-rose-700 text-xs font-black px-4 py-2 rounded-xl">
+        تواصل مع المعلمة في حال وجود أي استفسار ✨
+      </div>
+    </div>
+
+    <!-- 1. شاشة البداية -->
+    <div id="start-screen" class="space-y-5 text-center py-2 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black shadow-sm">
+        <span>👩‍🏫 إعداد وتصميم: مس صابرين (Ms. Sabreen)</span>
+      </div>
+
+      <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-full border-4 border-amber-300 shadow-xl overflow-hidden bg-amber-50">
+        <img id="intro-media" src="https://i.postimg.cc/DzH5SBDF/swrty-krtwn.png" class="w-full h-full object-cover object-top" alt="المعلمة مس صابرين">
+      </div>
+
+      <div>
+        <h1 id="quiz-main-title" class="text-2xl sm:text-3xl font-black text-slate-800 notranslate" translate="no">Computational Thinking & Python Quiz! 💻🐍</h1>
+        <p class="text-slate-500 font-bold text-sm sm:text-base mt-1">مستعدون للتحدي الكبير يا أبطال مع مس صابرين للحصول على الدرجة الكاملة؟</p>
+      </div>
+
+      <div class="max-w-md mx-auto space-y-3 pt-1 text-left" dir="auto">
+        <div>
+          <label for="student-name" class="block text-sm font-extrabold text-slate-700 mb-1">Enter your name / أدخل اسمك: <span class="text-rose-500">*</span></label>
+          <input type="text" id="student-name" placeholder="مثال: عاصم محمد، مريم أحمد..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-800 text-sm sm:text-base font-bold shadow-inner focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label for="student-grade" class="block text-sm font-extrabold text-slate-700 mb-1">Enter your class & grade / أدخل الصف أو الفصل: <span class="text-rose-500">*</span></label>
+          <input type="text" id="student-grade" placeholder="مثال: أول إعدادي (1/1)، Grade 7A..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-800 text-sm sm:text-base font-bold shadow-inner focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <p id="input-error" class="hidden text-xs text-rose-500 font-bold text-center">يرجى كتابة اسمك والصف أولاً للبدء!</p>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:from-amber-500 hover:to-rose-500 text-white font-black text-lg shadow-lg shadow-amber-300/50 transform active:scale-95 transition cursor-pointer mt-2">
+          ابدأ الاختبار 🚀 Start Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. شاشة الأسئلة -->
+    <div id="quiz-screen" class="hidden space-y-5 relative z-10">
+      <div class="flex items-center justify-between bg-slate-50 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-100 relative">
+        <div class="flex items-center gap-3 sm:gap-4 relative z-10">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-amber-300 overflow-hidden bg-amber-50 shrink-0 shadow-md">
+            <img id="live-media" src="https://i.postimg.cc/DzH5SBDF/swrty-krtwn.png" class="w-full h-full object-cover object-top" alt="المعلمة مس صابرين">
+          </div>
+          <div>
+            <div id="reaction-message" class="text-sm sm:text-base font-black text-slate-700">فكّر جيداً قبل الاختيار! 💡</div>
+            <div class="flex items-center gap-2 mt-1 flex-wrap">
+              <span id="student-display-tag" class="text-xs text-slate-600 font-extrabold bg-white px-2 py-0.5 rounded-md border border-slate-200 shadow-sm"></span>
+              <span id="grade-display-tag" class="text-xs text-indigo-700 font-extrabold bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200 shadow-sm"></span>
+              <span class="text-[11px] text-amber-700 font-black bg-amber-100/70 px-2 py-0.5 rounded-md border border-amber-200">مس صابرين 👩‍🏫</span>
+            </div>
+          </div>
+        </div>
+        <div class="text-right shrink-0 relative z-10 notranslate" translate="no">
+          <span id="question-indicator" class="text-xs font-black text-slate-400 uppercase tracking-wider block">Question 1/17</span>
+          <span class="text-xs font-black text-amber-600 bg-amber-100 px-2 py-0.5 rounded-md">5 Pts</span>
+        </div>
+      </div>
+
+      <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+        <div id="progress-bar" class="bg-gradient-to-r from-amber-400 via-rose-400 to-indigo-500 h-full transition-all duration-300 w-0"></div>
+      </div>
+
+      <div class="py-1 notranslate" translate="no">
+        <h2 id="question-title" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug"></h2>
+      </div>
+
+      <div id="options-container" class="space-y-2.5 notranslate" translate="no"></div>
+
+      <div class="pt-1">
+        <button id="next-btn" onclick="nextQuestion()" disabled class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-base shadow-md disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          السؤال التالي ➔ Next Question
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. شاشة النتيجة النهائية -->
+    <div id="result-screen" class="hidden space-y-6 text-center py-3 relative z-10">
+      <div class="relative w-full max-w-lg mx-auto mb-2">
+        <div id="result-media-container" class="w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-3xl border-4 border-amber-300 shadow-xl overflow-hidden bg-amber-50 flex items-center justify-center">
+          <img id="final-media-img" src="https://i.postimg.cc/DzH5SBDF/swrty-krtwn.png" class="w-full h-full object-cover object-top" alt="المعلمة مس صابرين">
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-800"></h2>
+        <p id="result-subtitle" class="text-slate-600 text-sm sm:text-base font-bold max-w-md mx-auto"></p>
+      </div>
+
+      <div class="inline-block bg-slate-50 border-2 border-slate-200 rounded-3xl px-10 py-3.5 shadow-sm notranslate" translate="no">
+        <span class="text-xs uppercase tracking-wider font-extrabold text-slate-400 block">Total Score / النتيجة</span>
+        <span id="final-score" class="text-5xl font-black text-indigo-600"></span>
+        <span id="max-possible-score" class="text-slate-400 font-bold text-xl"> / 85</span>
+      </div>
+
+      <div class="text-left space-y-3 pt-2 border-t border-slate-100 notranslate" translate="no">
+        <h3 class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-2">
+          <span>🔍 مراجعة الإجابات:</span>
+        </h3>
+        <div id="review-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <button onclick="restartQuiz()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition cursor-pointer">
+        إعادة الاختبار 🔄 Retake Quiz
+      </button>
+    </div>
+
+    <!-- شريط التوقيع الثابت -->
+    <div class="mt-6 pt-3 border-t border-slate-100 text-center relative z-10">
+      <p class="text-xs font-bold text-slate-400">
+        🌸 مع تحيات <span class="text-indigo-600 font-black">مس صابرين (Ms. Sabreen)</span> | جميع الحقوق محفوظة ©
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJ2trp9NSfmrEucvKm_JprHJMnD2_cuNN0AByKSvy9s8N31cT_rujuwV_d44Ur4j38Yw/exec";
+
+    const MEDIA_ASSETS = {
+      defaultState:     "https://i.postimg.cc/DzH5SBDF/swrty-krtwn.png",
+      correctOK_GIF:    "https://i.postimg.cc/6qFf30Qx/Woman-gesturing-OK-and-thumbs-up-202609042127-ezgif-com-video-to-gif-converter.gif",
+      wrongWarning_GIF: "https://i.postimg.cc/CKsxvxT1/Female-teacher-wagging-finger-202609042136-ezgif-com-video-to-gif-converter.gif",
+      finalLoseEmbed:   "https://www.youtube.com/embed/hhf4B3xWaFs?autoplay=1&rel=0"
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!GOOGLE_SCRIPT_URL) return;
+      fetch(GOOGLE_SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.isOpen === false) {
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("closed-screen").classList.remove("hidden");
+          }
+        })
+        .catch(err => console.log("Live check passed"));
+    });
+
+    const preloadedCorrect = new Image();
+    preloadedCorrect.src = MEDIA_ASSETS.correctOK_GIF;
+    const preloadedWrong = new Image();
+    preloadedWrong.src = MEDIA_ASSETS.wrongWarning_GIF;
+
+    const questionsData = [
+      {
+        id: 1,
+        type: "tf",
+        question: "1. Computational thinking is an organized way of thinking that helps us solve problems in a way that simulates how a computer works.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: true },
+          { text: "False (خطأ) ❌", isCorrect: false }
+        ]
+      },
+      {
+        id: 2,
+        type: "tf",
+        question: "2. When identifying the inputs and outputs of a problem, we use the abstraction skill.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: false },
+          { text: "False (خطأ) ❌", isCorrect: true }
+        ]
+      },
+      {
+        id: 3,
+        type: "tf",
+        question: "2. Designing an algorithm means creating specific and ordered steps to solve a problem.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: true },
+          { text: "False (خطأ) ❌", isCorrect: false }
+        ]
+      },
+      {
+        id: 4,
+        type: "tf",
+        question: "2. The int() function can automatically convert Arabic words such as \"خمسة\" into the number 5 without errors.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: false },
+          { text: "False (خطأ) ❌", isCorrect: true }
+        ]
+      },
+      {
+        id: 5,
+        type: "tf",
+        question: "3. The steps of problem solving are completely separate and have no relationship with the steps of computational thinking.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: false },
+          { text: "False (خطأ) ❌", isCorrect: true }
+        ]
+      },
+      {
+        id: 6,
+        type: "tf",
+        question: "4. 2. If the remainder when dividing a number by 2 equals zero, this means that the number is odd.",
+        options: [
+          { text: "True (صح) ✔️", isCorrect: false },
+          { text: "False (خطأ) ❌", isCorrect: true }
+        ]
+      },
+      {
+        id: 7,
+        type: "mcq",
+        question: "When creating specific and logically ordered steps to reach a solution to a problem, we are performing the process of:",
